@@ -67,9 +67,9 @@ logs/
 # ==============================
 # Data and Datasets
 # ==============================
-data/*.xlsx
-data/*.csv
-data/*.json
+#data/*.xlsx
+#data/*.csv
+#data/*.json
 
 # ==============================
 # Qdrant Vector Database
