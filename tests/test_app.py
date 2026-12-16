@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 
-def test_main_runs_question_in_worker_thread(monkeypatch):
+def test_main_offloads_question_and_startup_is_markdown(monkeypatch):
     fake_chainlit = SimpleNamespace(
         on_chat_start=lambda handler: handler,
         on_message=lambda handler: handler,
@@ -37,6 +37,11 @@ def test_main_runs_question_in_worker_thread(monkeypatch):
 
     monkeypatch.setattr(app.asyncio, "to_thread", fake_to_thread)
     monkeypatch.setattr(app.cl, "Message", FakeMessage)
+
+    asyncio.run(app.start())
+    welcome_message = sent_messages.pop()
+    assert welcome_message.startswith("# HDFC Credit Card Assistant")
+    assert "- Credit card features" in welcome_message
 
     asyncio.run(app.main(SimpleNamespace(content="Tell me about Card A")))
 

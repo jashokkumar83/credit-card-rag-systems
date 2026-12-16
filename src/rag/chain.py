@@ -1,8 +1,9 @@
 
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_qdrant import QdrantVectorStore
-from langchain_core.prompts import ChatPromptTemplate
 from qdrant_client import QdrantClient
+
 from src.config.settings import (
     CHAT_MODEL,
     COLLECTION_NAME,
@@ -35,6 +36,11 @@ Answer:
 
 
 def ask_question(question):
+    answer, sources, _ = ask_question_with_context(question)
+    return answer, sources
+
+
+def ask_question_with_context(question):
     retriever = get_vector_store().as_retriever(
         search_kwargs={"k": 4}
     )
@@ -56,7 +62,7 @@ def ask_question(question):
         doc.metadata for doc in docs
     ]
 
-    return response.content, sources
+    return response.content, sources, context
 
 
 def get_vector_store():

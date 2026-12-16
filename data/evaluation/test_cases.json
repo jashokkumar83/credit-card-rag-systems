@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pixel-play-cashback",
+    "question": "Is the PIXEL Play Credit Card lifetime free, and where does it offer cashback?",
+    "reference_answer": "The PIXEL Play Credit Card is lifetime free and offers up to 5% cashback on select categories, including BookMyShow, MakeMyTrip, and Zomato.",
+    "expected_document_ids": ["HDFC_CC_001"]
+  },
+  {
+    "id": "millennia-rewards",
+    "question": "What cashback and spend rewards does the Millennia Credit Card offer?",
+    "reference_answer": "The Millennia Credit Card offers 5% cashback on Amazon, Flipkart, Myntra, Swiggy, Zomato, and more. It also offers a ₹1,000 gift voucher on spends of ₹1 lakh per calendar quarter and a 10% additional discount on Swiggy Dineout.",
+    "expected_document_ids": ["HDFC_CC_003"]
+  },
+  {
+    "id": "regalia-gold-rewards",
+    "question": "What are some rewards and benefits of the Regalia Gold Credit Card?",
+    "reference_answer": "The Regalia Gold Credit Card offers a gift voucher worth ₹2,500, complimentary memberships, and 5x reward points on top brands. Its listed cashback merchants include Myntra, Nykaa, and Reliance Digital.",
+    "expected_document_ids": ["HDFC_CC_047"]
+  },
+  {
+    "id": "swiggy-blck-benefits",
+    "question": "What are the main benefits of the Swiggy BLCK HDFC Bank Credit Card?",
+    "reference_answer": "The Swiggy BLCK HDFC Bank Credit Card offers a free 3-month Swiggy Blck membership, cashback across Swiggy and select online spends, and cashback on Instamart, DineOut, and SwiggyGenie. The joining fee is waived on spends of ₹75,000 within 90 days of card issuance.",
+    "expected_document_ids": ["HDFC_CC_059"]
+  },
+  {
+    "id": "regalia-gold-airport-transfer",
+    "question": "Does the available Regalia Gold information confirm complimentary airport transfers?",
+    "reference_answer": "The available Regalia Gold information does not specify complimentary airport transfers.",
+    "expected_document_ids": ["HDFC_CC_047"]
+  }
+]

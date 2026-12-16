@@ -1,6 +1,7 @@
 import asyncio
 import sys
 from pathlib import Path
+from textwrap import dedent
 
 import chainlit as cl
 
@@ -15,7 +16,7 @@ from src.rag.chain import ask_question
 async def start():
 
     await cl.Message(
-        content="""
+        content=dedent("""
         # HDFC Credit Card Assistant
 
         Welcome!
@@ -27,7 +28,7 @@ async def start():
         - Rewards
         - Entertainment benefits
         - Credit card comparisons
-        """
+        """).strip()
     ).send()
 
 
