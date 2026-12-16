@@ -19,7 +19,12 @@ qdrant-client
 ollama
 
 # Chat Interface
-chainlit
+chainlit==2.12.0
+literalai==0.1.201
+traceloop-sdk==0.38.12
+opentelemetry-api==1.38.0
+opentelemetry-sdk==1.38.0
+opentelemetry-exporter-otlp==1.38.0
 
 # Configuration
 python-dotenv

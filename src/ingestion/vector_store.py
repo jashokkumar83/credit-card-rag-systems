@@ -4,25 +4,22 @@ from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 
 from src.ingestion.excel_loader import load_excel
-
-
-COLLECTION_NAME = "hdfc_credit_cards"
-
-embeddings = OllamaEmbeddings(
-    model="nomic-embed-text",
-    base_url="http://localhost:11434"
+from src.config.settings import (
+    COLLECTION_NAME,
+    EMBEDDING_MODEL,
+    EXCEL_DATA_PATH,
+    OLLAMA_BASE_URL,
+    QDRANT_URL,
 )
 
 
 def create_vector_store():
-
-    documents = load_excel(
-        "data/hdfc_credit_cards.xlsx"
+    documents = load_excel(EXCEL_DATA_PATH)
+    embeddings = OllamaEmbeddings(
+        model=EMBEDDING_MODEL,
+        base_url=OLLAMA_BASE_URL,
     )
-
-    client = QdrantClient(
-        url="http://localhost:6333"
-    )
+    client = QdrantClient(url=QDRANT_URL)
 
     # Rebuild collection during initial development.
     if client.collection_exists(COLLECTION_NAME):
@@ -31,7 +28,7 @@ def create_vector_store():
     vector_store = QdrantVectorStore.from_documents(
         documents=documents,
         embedding=embeddings,
-        url="http://localhost:6333",
+        url=QDRANT_URL,
         collection_name=COLLECTION_NAME,
         force_recreate=True
     )

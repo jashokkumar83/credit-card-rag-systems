@@ -1,5 +1,12 @@
+import asyncio
+import sys
+from pathlib import Path
 
 import chainlit as cl
+
+PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from src.rag.chain import ask_question
 
@@ -26,17 +33,21 @@ async def start():
 
 @cl.on_message
 async def main(message: cl.Message):
-
-    answer, sources = ask_question(message.content)
-
-    source_text = "\n\n### Sources\n"
-
-    for source in sources:
-        source_text += (
-            f"- {source['credit_card_name']} "
-            f"({source['document_id']})\n"
+    try:
+        answer, sources = await asyncio.to_thread(
+            ask_question, message.content
         )
 
-    await cl.Message(
-        content=answer + source_text
-    ).send()
+        source_text = "\n\n### Sources\n"
+        for source in sources:
+            card_name = source.get("credit_card_name", "Unknown card")
+            document_id = source.get("document_id", "Unknown")
+            source_text += f"- {card_name} ({document_id})\n"
+
+        await cl.Message(content=answer + source_text).send()
+    except Exception as exc:
+        await cl.Message(
+            content="I couldn't process that question right now. "
+                    f"Please verify that Qdrant and Ollama are running. "
+                    f"Error: {exc}"
+        ).send()

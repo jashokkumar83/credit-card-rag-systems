@@ -3,26 +3,12 @@ from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from langchain_core.prompts import ChatPromptTemplate
 from qdrant_client import QdrantClient
-
-COLLECTION_NAME = "hdfc_credit_cards"
-
-embeddings = OllamaEmbeddings(
-    model="nomic-embed-text"
-)
-
-client = QdrantClient(
-    url="http://localhost:6333"
-)
-
-vector_store = QdrantVectorStore(
-    client=client,
-    collection_name=COLLECTION_NAME,
-    embedding=embeddings
-)
-
-llm = ChatOllama(
-    model="llama3.1:8b",
-    temperature=0
+from src.config.settings import (
+    CHAT_MODEL,
+    COLLECTION_NAME,
+    EMBEDDING_MODEL,
+    OLLAMA_BASE_URL,
+    QDRANT_URL,
 )
 
 prompt = ChatPromptTemplate.from_template("""
@@ -49,8 +35,7 @@ Answer:
 
 
 def ask_question(question):
-
-    retriever = vector_store.as_retriever(
+    retriever = get_vector_store().as_retriever(
         search_kwargs={"k": 4}
     )
 
@@ -60,15 +45,36 @@ def ask_question(question):
         doc.page_content for doc in docs
     )
 
-    chain = prompt | llm
-
-    response = chain.invoke({
-        "context": context,
-        "question": question
-    })
+    llm = get_llm()
+    messages = prompt.format_messages(
+        context=context,
+        question=question,
+    )
+    response = llm.invoke(messages)
 
     sources = [
         doc.metadata for doc in docs
     ]
 
     return response.content, sources
+
+
+def get_vector_store():
+    embeddings = OllamaEmbeddings(
+        model=EMBEDDING_MODEL,
+        base_url=OLLAMA_BASE_URL,
+    )
+    client = QdrantClient(url=QDRANT_URL)
+    return QdrantVectorStore(
+        client=client,
+        collection_name=COLLECTION_NAME,
+        embedding=embeddings,
+    )
+
+
+def get_llm():
+    return ChatOllama(
+        model=CHAT_MODEL,
+        temperature=0,
+        base_url=OLLAMA_BASE_URL,
+    )
