@@ -1,0 +1,34 @@
+
+# Data Processing
+pandas
+openpyxl
+beautifulsoup4
+
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-ollama
+langchain-qdrant
+langchain-text-splitters
+
+# Vector Database
+qdrant-client
+
+# LLM
+ollama
+
+# Chat Interface
+chainlit
+
+# Configuration
+python-dotenv
+pydantic
+pydantic-settings
+
+# Testing
+pytest
+pytest-asyncio
+
+# Code Quality
+ruff
