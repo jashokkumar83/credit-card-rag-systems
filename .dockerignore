@@ -1,0 +1,151 @@
+
+# ==============================
+# Git
+# ==============================
+.git/
+.gitignore
+.gitattributes
+
+# ==============================
+# Python Virtual Environments
+# ==============================
+venv/
+.venv/
+env/
+ENV/
+
+# ==============================
+# Python Cache
+# ==============================
+__pycache__/
+*.py[cod]
+*.so
+
+# ==============================
+# Environment Variables
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+.ipython/
+
+# ==============================
+# Testing and Coverage
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ==============================
+# Code Quality
+# ==============================
+.ruff_cache/
+.mypy_cache/
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Local Data
+# ==============================
+data/*.xlsx
+data/*.csv
+data/*.json
+
+# ==============================
+# Qdrant Storage
+# ==============================
+qdrant_storage/
+storage/
+
+# ==============================
+# Ollama Models
+# ==============================
+models/
+ollama_data/
+
+# ==============================
+# Docker
+# ==============================
+.docker/
+
+# ==============================
+# Build Artifacts
+# ==============================
+build/
+dist/
+*.egg-info/
+
+# ==============================
+# OS Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Documentation / Temporary
+# ==============================
+*.tmp
+*.bak
+```
+
+## Important distinction
+
+| File | Purpose |
+|---|---|
+| `.gitignore` | Prevents unnecessary files from entering Git |
+| `.dockerignore` | Prevents unnecessary files from entering Docker build context |
+
+## Recommended project root
+
+```text
+credit-card-rag-systems/
+│
+├── data/
+│   └── hdfc_credit_cards.xlsx
+│
+├── src/
+│   ├── ingestion/
+│   ├── rag/
+│   └── app.py
+│
+├── tests/
+├── docker/
+│   └── Dockerfile
+│
+├── .dockerignore
+├── .gitignore
+├── .env
+├── .env.example
+├── pyproject.toml
+├── poetry.lock
+├── requirements.txt
+├── docker-compose.yml
+└── README.md
+```
+
+**One important consideration:** I have excluded Excel files from the Docker build context. If your ingestion process needs the Excel file inside the container, mount the `data/` directory using Docker Compose:
+
+```yaml
+volumes:
+  - ./data:/app/data:ro
+```
+
+This keeps the dataset outside the Docker image while allowing your application to read it.
