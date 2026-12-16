@@ -1,18 +1,73 @@
 # HDFC Credit Card RAG System
 
-Run the full stack:
+## Run with Docker
 
 ```bash
 docker compose up --build
 ```
 
-Open `http://localhost:8000`.
-
-Before asking questions, index the card data:
+After Qdrant and Ollama have started, pull the required models and index the
+card data:
 
 ```bash
+docker compose exec ollama ollama pull nomic-embed-text
+docker compose exec ollama ollama pull llama3.1:8b
 docker compose exec app python -m src.ingestion.vector_store
 ```
+
+Open `http://localhost:8000`.
+
+## Run with a local virtual environment
+
+Start Qdrant and Ollama first, make sure the required models are available, and
+ensure their URLs match `QDRANT_URL` and `OLLAMA_BASE_URL` (defaults:
+`localhost:6333` and `localhost:11434`). Then index the card data and start
+Chainlit:
+
+```bash
+./venv/bin/python -m src.ingestion.vector_store
+./venv/bin/chainlit run src/app.py --host 0.0.0.0 --port 8000
+```
+
+Open `http://localhost:8000`.
+
+## Project structure
+
+```text
+.
+├── data/
+│   ├── evaluation/test_cases.json
+│   └── hdfc_credit_cards.xlsx
+├── docker/
+│   └── Dockerfile
+├── reports/
+│   └── rag_evaluation_results.json
+├── src/
+│   ├── app.py
+│   ├── config/settings.py
+│   ├── evaluation/evaluate.py
+│   ├── ingestion/
+│   │   ├── excel_loader.py
+│   │   └── vector_store.py
+│   └── rag/chain.py
+├── tests/
+│   ├── test_app.py
+│   ├── test_evaluation.py
+│   ├── test_ingestion.py
+│   └── test_retrieval.py
+├── .env.example
+├── Deliverables.docx
+├── HDFC_Credit_Card_RAG_Presentation.pptx
+├── chainlit.md
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
+
+`data/evaluation/test_cases.json` is kept separate from the Excel knowledge
+source; the evaluator uses it for reference questions and expected source IDs.
+The tree omits local configuration, virtual environments, caches, and runtime
+database/model files.
 
 ## Evaluate RAG quality
 
